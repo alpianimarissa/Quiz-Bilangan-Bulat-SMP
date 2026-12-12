@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif Bilangan Bulat Matematika SMP (25 Soal)</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Configure MathJax for clean mathematical notation -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      },
+      startup: {
+        pageReady: () => {
+          return MathJax.startup.defaultPageReady();
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Smooth scrollbar for question palette */
+    .palette-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .palette-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .palette-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation & Status Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0">
+          ℤ
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+            Bilangan Bulat SMP — Kuis Interaktif
+          </h1>
+          <p class="text-xs text-slate-500 hidden sm:block">
+            25 Soal Pilihan Ganda • Umpan Balik Instan &amp; Penyimpanan Otomatis
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Status & Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Auto-save / Network Indicator -->
+        <div id="saveStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200" title="Jawaban otomatis tersimpan di perangkat ini">
+          <span id="saveDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="saveText" class="hidden md:inline">Tersimpan Lokal</span>
+        </div>
+
+        <!-- View Summary / Ringkasan Button -->
+        <button
+          id="btnToggleSummary"
+          type="button"
+          class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer"
+        >
+          Ringkasan Skor
+        </button>
+
+        <!-- Reset Quiz Button -->
+        <button
+          id="btnOpenResetModal"
+          type="button"
+          class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-rose-600 hover:bg-rose-50 border border-rose-200 transition cursor-pointer"
+        >
+          Ulangi
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7">
+
+    <!-- Participant & Live Stats Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <!-- Participant Input -->
+        <div class="lg:col-span-5">
+          <label for="participantName" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Nama Peserta
+          </label>
+          <input
+            id="participantName"
+            type="text"
+            placeholder="Ketik namamu di sini (otomatis tersimpan)..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm font-medium text-slate-900 transition"
+          />
+        </div>
+
+        <!-- Live Stats -->
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+            <div class="text-[11px] font-medium text-slate-500">Terjawab</div>
+            <div id="statAnswered" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">0 / 25</div>
+          </div>
+
+          <div class="rounded-xl bg-emerald-50/80 border border-emerald-200/80 p-3">
+            <div class="text-[11px] font-medium text-emerald-700">Benar</div>
+            <div id="statCorrect" class="text-lg sm:text-xl font-bold text-emerald-700 mt-0.5">0</div>
+          </div>
+
+          <div class="rounded-xl bg-rose-50/80 border border-rose-200/80 p-3">
+            <div class="text-[11px] font-medium text-rose-700">Salah</div>
+            <div id="statWrong" class="text-lg sm:text-xl font-bold text-rose-700 mt-0.5">0</div>
+          </div>
+
+          <div class="rounded-xl bg-indigo-50/80 border border-indigo-200/80 p-3">
+            <div class="text-[11px] font-medium text-indigo-700">Akurasi</div>
+            <div id="statAccuracy" class="text-lg sm:text-xl font-bold text-indigo-700 mt-0.5">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+          <span>Kemajuan Pengerjaan Soal</span>
+          <span id="progressPercentText" class="font-semibold text-indigo-600">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-gradient-to-r from-indigo-600 to-violet-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary View (Hidden by Default, Toggleable) -->
+    <section id="summarySection" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 mb-6 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 mb-2">
+            Rekapitulasi &amp; Evaluasi
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Ringkasan Hasil Kuis</h2>
+          <p id="summarySubtitle" class="text-sm text-slate-500 mt-1">
+            Peserta: <span class="font-semibold text-slate-700">-</span>
+          </p>
+        </div>
+        <button
+          id="btnBackToQuiz"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition cursor-pointer self-start sm:self-auto"
+        >
+          Kembali ke Soal
+        </button>
+      </div>
+
+      <!-- Score Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-700 text-white shadow-sm">
+          <div class="text-xs uppercase tracking-wider text-indigo-100 font-semibold">Skor Benar × 4</div>
+          <div id="summaryRawScore" class="text-3xl font-extrabold mt-1">0 / 100</div>
+          <div id="summaryGradeText" class="text-xs text-indigo-100 mt-1">Mulai jawab soal untuk melihat nilai</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Rincian Jawaban</div>
+          <div id="summaryBreakdown" class="text-base font-bold text-slate-800 mt-2">
+            0 Benar • 0 Salah • 25 Kosong
+          </div>
+          <div class="text-xs text-slate-500 mt-1">Tiap soal bernilai 4 poin bila benar</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Status Penyimpanan</div>
+          <div class="text-base font-bold text-emerald-700 mt-2">Aman di Perangkat</div>
+          <div class="text-xs text-slate-500 mt-1">Tetap ada meski internet terputus atau halaman dimuat ulang</div>
+        </div>
+      </div>
+
+      <!-- Question Breakdown Grid -->
+      <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Klik nomor soal untuk meninjau pembahasan</h3>
+      <div id="summaryGrid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-13 gap-2"></div>
+    </section>
+
+    <!-- Main Quiz Workspace (2 Columns on Desktop) -->
+    <div id="quizWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Active Question Card (8 cols) -->
+      <section class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Question Header -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="questionNumberBadge" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-bold">
+              Soal 1 dari 25
+            </span>
+          </div>
+          <span id="questionStatusPill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200/80 text-slate-600">
+            Belum Dijawab
+          </span>
+        </div>
+
+        <!-- Question Body -->
+        <div id="questionCardBody" class="p-5 sm:p-7 animate-fade-up">
+          <!-- Question Stem -->
+          <div id="questionText" class="text-base sm:text-lg leading-relaxed text-slate-900 font-medium mb-4"></div>
+
+          <!-- Optional Visual / Illustration / Table Container -->
+          <div id="questionVisualContainer" class="mb-6 hidden"></div>
+
+          <!-- Multiple Choice Options -->
+          <div id="optionsList" class="space-y-3"></div>
+
+          <!-- Instant Feedback & Step-by-step Discussion -->
+          <div id="feedbackContainer" class="hidden mt-6 rounded-2xl border overflow-hidden transition-all">
+            <div id="feedbackBanner" class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span id="feedbackIcon" class="text-xl"></span>
+                <div>
+                  <div id="feedbackTitle" class="font-bold text-sm sm:text-base"></div>
+                  <div id="feedbackSubtitle" class="text-xs opacity-90"></div>
+                </div>
+              </div>
+              <span id="feedbackCorrectAnswerBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white/80 text-slate-900 shrink-0"></span>
+            </div>
+
+            <div class="p-4 sm:p-5 bg-white border-t border-inherit">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Alternatif Pembahasan
+              </div>
+              <div id="discussionContent" class="text-sm sm:text-[15px] leading-relaxed text-slate-700 space-y-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Prev / Next Navigation Bar -->
+        <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-3">
+          <button
+            id="btnPrevQuestion"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+          >
+            <span>←</span>
+            <span>Sebelumnya</span>
+          </button>
+
+          <div class="text-xs font-medium text-slate-500 hidden sm:block">
+            Gunakan tombol panah ← / → pada keyboard
+          </div>
+
+          <button
+            id="btnNextQuestion"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer shadow-sm"
+          >
+            <span>Berikutnya</span>
+            <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Question Navigation Palette (4 cols) -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 lg:sticky lg:top-24">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-slate-900">Navigasi Nomor Soal</h2>
+          <span class="text-xs text-slate-500">25 Soal</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600 mb-4 pb-3 border-b border-slate-100">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Aktif
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-500 inline-block"></span> Benar
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-rose-100 border border-rose-500 inline-block"></span> Salah
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Kosong
+          </span>
+        </div>
+
+        <!-- 25 Number Buttons -->
+        <div id="questionPalette" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto palette-scroll pr-1"></div>
+
+        <!-- Quick Helper Box -->
+        <div class="mt-4 pt-4 border-t border-slate-100 rounded-xl bg-slate-50 p-3.5 text-xs text-slate-600 leading-relaxed">
+          <p class="font-semibold text-slate-800 mb-1">Tips Pengerjaan:</p>
+          <p>
+            Begitu kamu memilih opsi jawaban, status <strong>Benar</strong> atau <strong>Salah</strong> beserta pembahasan langkah demi langkah langsung muncul. Semua jawaban otomatis tersimpan di browser.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No browser confirm()) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade-up">
+      <h3 class="text-lg font-bold text-slate-900">Ulangi Kuis dari Awal?</h3>
+      <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+        Semua jawaban yang sudah kamu pilih pada 25 soal akan dihapus dan direset ke kondisi awal. Nama peserta tetap dipertahankan.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button
+          id="btnCancelReset"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          id="btnConfirmReset"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer"
+        >
+          Ya, Ulangi Kuis
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. DATASET 25 SOAL BILANGAN BULAT MATEMATIKA SMP
+     *    - Soal 1 s.d. 24: Sesuai dokumen yang diberikan
+     *    - Soal 25: Soal tambahan bertema Bilangan Bulat SMP (ke-25)
+     * =========================================================================
+     */
+    const QUESTIONS = [
+      {
+        id: 1,
+        text: "Hasil dari $-25 \\times (8 + (-9)) : (2 - 7)$ adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$-5$" },
+          { key: "B", label: "$-3$" },
+          { key: "C", label: "$2$" },
+          { key: "D", label: "$5$" }
+        ],
+        correct: "A",
+        discussion: [
+          "Berdasarkan urutan tingkatan operasi pada bilangan bulat, selesaikan operasi di dalam tanda kurung terlebih dahulu:",
+          "$$-25 \\times (8 + (-9)) : (2 - 7)$$",
+          "$$= -25 \\times (8 - 9) : (-5)$$",
+          "$$= -25 \\times (-1) : (-5)$$",
+          "$$= 25 : (-5) = -5$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(A) $-5$</strong>."
+        ]
+      },
+      {
+        id: 2,
+        text: "Hasil dari $(16 : 2) + (-5 \\times 2) - (-3)$ adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$-5$" },
+          { key: "B", label: "$1$" },
+          { key: "C", label: "$15$" },
+          { key: "D", label: "$24$" }
+        ],
+        correct: "B",
+        discussion: [
+          "Kerjakan operasi di dalam tanda kurung terlebih dahulu, lalu selesaikan dari kiri ke kanan:",
+          "$$(16 : 2) + (-5 \\times 2) - (-3)$$",
+          "$$= (8) + (-10) + 3$$",
+          "$$= 8 - 10 + 3$$",
+          "$$= -2 + 3 = 1$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(B) $1$</strong>."
+        ]
+      },
+      {
+        id: 3,
+        text: "Hasil dari $(-20) + 8 \\times 5 - 18 : (-3)$ adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$-26$" },
+          { key: "B", label: "$-14$" },
+          { key: "C", label: "$14$" },
+          { key: "D", label: "$26$" }
+        ],
+        correct: "D",
+        discussion: [
+          "Perkalian dan pembagian dikerjakan lebih dulu daripada penjumlahan dan pengurangan:",
+          "$$(-20) + 8 \\times 5 - 18 : (-3)$$",
+          "$$= -20 + 40 - (-6)$$",
+          "$$= 20 + 6 = 26$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(D) $26$</strong>."
+        ]
+      },
+      {
+        id: 4,
+        text: "Hasil dari $5 + [(-2) \\times 4]$ adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$-13$" },
+          { key: "B", label: "$-3$" },
+          { key: "C", label: "$3$" },
+          { key: "D", label: "$13$" }
+        ],
+        correct: "B",
+        discussion: [
+          "Kerjakan operasi di dalam tanda kurung siku $[\\;]$ terlebih dahulu:",
+          "$$5 + [(-2) \\times 4]$$",
+          "$$= 5 + [-8]$$",
+          "$$= 5 - 8 = -3$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(B) $-3$</strong>."
+        ]
+      },
+      {
+        id: 5,
+        text: "Dalam kompetisi matematika, setiap jawaban benar diberi skor $4$, salah $-2$ dan tidak dijawab $-1$. Dari $50$ soal yang diberikan, Budi menjawab benar $39$ dan salah $4$. Skor yang diperoleh Budi adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$127$" },
+          { key: "B", label: "$130$" },
+          { key: "C", label: "$141$" },
+          { key: "D", label: "$161$" }
+        ],
+        correct: "C",
+        discussion: [
+          "Hitung masing-masing komponen skor Budi dari $50$ soal:",
+          "• Benar $39$ soal $\\rightarrow 39 \\times 4 = 156$",
+          "• Salah $4$ soal $\\rightarrow 4 \\times (-2) = -8$",
+          "• Tidak dijawab $= 50 - (39 + 4) = 7$ soal $\\rightarrow 7 \\times (-1) = -7$",
+          "Skor total Budi $= 156 + (-8) + (-7) = 141$.",
+          "Jadi, pilihan yang sesuai adalah <strong>(C) $141$</strong>."
+        ]
+      },
+      {
+        id: 6,
+        text: 'Operasi "$\\triangle$" berarti kalikan bilangan pertama dengan bilangan kedua, kemudian tambahkan hasilnya dengan bilangan kedua. Hasil dari $-5 \\triangle 4$ adalah...',
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$11$" },
+          { key: "B", label: "$-16$" },
+          { key: "C", label: "$-40$" },
+          { key: "D", label: "$-80$" }
+        ],
+        correct: "B",
+        discussion: [
+          "Berdasarkan definisi operasi pada soal, untuk $a \\triangle b$ berlaku:",
+          "$$a \\triangle b = a \\times b + b$$",
+          "Substitusikan $a = -5$ dan $b = 4$:",
+          "$$-5 \\triangle 4 = (-5 \\times 4) + 4 = -20 + 4 = -16$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(B) $-16$</strong>."
+        ]
+      },
+      {
+        id: 7,
+        text: "Suhu di dalam kulkas sebelum dihidupkan $25^{\\circ}\\text{C}$. Setelah dihidupkan selama $4$ jam suhunya menjadi $-9^{\\circ}\\text{C}$. Perbedaan suhu dalam kulkas sebelum dan sesudah dihidupkan adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$-34^{\\circ}\\text{C}$" },
+          { key: "B", label: "$-16^{\\circ}\\text{C}$" },
+          { key: "C", label: "$16^{\\circ}\\text{C}$" },
+          { key: "D", label: "$34^{\\circ}\\text{C}$" }
+        ],
+        correct: "D",
+        discussion: [
+          "Misalkan perbedaan suhu adalah $x$ (selalu bernilai positif untuk perbedaan/selisih):",
+          "$$25^{\\circ}\\text{C} - (-9^{\\circ}\\text{C}) = 25^{\\circ}\\text{C} + 9^{\\circ}\\text{C} = 34^{\\circ}\\text{C}$$",
+          "Jadi, perbedaan suhu di dalam kulkas adalah $34^{\\circ}\\text{C}$.",
+          "Pilihan yang sesuai adalah <strong>(D) $34^{\\circ}\\text{C}$</strong>."
+        ]
+      },
+      {
+        id: 8,
+        text: "Diberikan dua bilangan bulat berbeda yang berjumlah $48$. Apabila bilangan yang lebih besar dibagi yang lebih kecil, maka hasil baginya adalah $4$ dan sisanya adalah $3$. Selisih kedua bilangan tersebut adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$30$" },
+          { key: "B", label: "$31$" },
+          { key: "C", label: "$32$" },
+          { key: "D", label: "$33$" }
+        ],
+        correct: "A",
+        discussion: [
+          "Misalkan dua bilangan bulat tersebut adalah $a$ dan $b$ dengan $a > b$:",
+          "1) Jumlah kedua bilangan: $a + b = 48 \\Rightarrow a = 48 - b$",
+          "2) Pembagian bersisa: $a = 4b + 3$",
+          "Substitusikan $a = 48 - b$ ke persamaan kedua:",
+          "$$48 - b = 4b + 3 \\Rightarrow 48 - 3 = 4b + b \\Rightarrow 45 = 5b \\Rightarrow b = 9$$",
+          "Maka $a = 48 - 9 = 39$, sehingga selisihnya adalah $39 - 9 = 30$.",
+          "Jadi, pilihan yang sesuai adalah <strong>(A) $30$</strong>."
+        ]
+      },
+      {
+        id: 9,
+        text: "Untuk setiap bilangan bulat positif $x, y$ didefinisikan $x \\bigoplus y = \\dfrac{x + y}{xy}$. Nilai $x$ yang memenuhi persamaan $3(x \\bigoplus 2) = 2(x \\bigoplus 1)$ adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$1$" },
+          { key: "B", label: "$2$" },
+          { key: "C", label: "$3$" },
+          { key: "D", label: "$4$" }
+        ],
+        correct: "B",
+        discussion: [
+          "Jabarkan kedua ruas sesuai definisi $x \\bigoplus y = \\dfrac{x + y}{xy}$:",
+          "$$3\\left(\\frac{x + 2}{2x}\\right) = 2\\left(\\frac{x + 1}{x}\\right)$$",
+          "$$\\frac{3x + 6}{2x} = \\frac{2x + 2}{x}$$",
+          "Kalikan silang (dengan $x > 0$ karena bilangan bulat positif):",
+          "$$x(3x + 6) = 2x(2x + 2)$$",
+          "$$3x^2 + 6x = 4x^2 + 4x \\Rightarrow x^2 - 2x = 0 \\Rightarrow x(x - 2) = 0$$",
+          "Karena $x$ bilangan bulat positif, nilai yang memenuhi adalah $x = 2$.",
+          "Jadi, pilihan yang sesuai adalah <strong>(B) $2$</strong>."
+        ]
+      },
+      {
+        id: 10,
+        text: "Pada suatu penangkaran terdapat burung pipit dan burung dara. Ketika $5$ burung pipit dilepaskan, jumlah burung dara dua kali burung pipit yang tersisa. Kemudian, ketika $25$ ekor burung dara dilepaskan, burung pipit yang tersisa adalah $3$ kali burung dara yang tersisa. Jumlah burung pipit semula adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$20$" },
+          { key: "B", label: "$25$" },
+          { key: "C", label: "$30$" },
+          { key: "D", label: "$35$" }
+        ],
+        correct: "A",
+        discussion: [
+          "Misalkan jumlah burung pipit semula $= p$ dan burung dara semula $= d$.",
+          "• Kondisi 1: $d = 2(p - 5) \\Rightarrow p - 5 = \\dfrac{1}{2}d$",
+          "• Kondisi 2: $p - 5 = 3(d - 25)$",
+          "Samakan nilai $p - 5$:",
+          "$$3(d - 25) = \\frac{1}{2}d \\Rightarrow 3d - 75 = \\frac{1}{2}d \\Rightarrow \\frac{5}{2}d = 75 \\Rightarrow d = 30$$",
+          "Substitusikan $d = 30$ ke $p - 5 = 3(d - 25)$:",
+          "$$p - 5 = 3(30 - 25) = 15 \\Rightarrow p = 20$$",
+          "Jadi, jumlah burung pipit semula adalah <strong>(A) $20$</strong>."
+        ]
+      },
+      {
+        id: 11,
+        text: "Jika $A$, $B$, dan $C$ adalah bilangan positif, dan $A \\otimes B = \\dfrac{A - B}{B}$ serta $C \\oplus = C + 3$, berapakah nilai yang menjadi hasil dari $(9 \\oplus) \\otimes 3$?",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$3$" },
+          { key: "B", label: "$9$" },
+          { key: "C", label: "$5$" },
+          { key: "D", label: "$15$" }
+        ],
+        correct: "A",
+        discussion: [
+          "Hitung bagian dalam tanda kurung terlebih dahulu menggunakan aturan $C \\oplus = C + 3$:",
+          "$$(9 \\oplus) \\otimes 3 = (9 + 3) \\otimes 3 = 12 \\otimes 3$$",
+          "Selanjutnya gunakan aturan $A \\otimes B = \\dfrac{A - B}{B}$ dengan $A = 12$ dan $B = 3$:",
+          "$$12 \\otimes 3 = \\frac{12 - 3}{3} = \\frac{9}{3} = 3$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(A) $3$</strong>."
+        ]
+      },
+      {
+        id: 12,
+        text: "Hasil dari $-2 \\times (-5 + 17) : (5 - 3)$ adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$-22$" },
+          { key: "B", label: "$-12$" },
+          { key: "C", label: "$12$" },
+          { key: "D", label: "$22$" }
+        ],
+        correct: "B",
+        discussion: [
+          "Kerjakan operasi di dalam kurung terlebih dahulu:",
+          "$$-2 \\times (-5 + 17) : (5 - 3)$$",
+          "$$= -2 \\times 12 : 2$$",
+          "$$= -24 : 2 = -12$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(B) $-12$</strong>."
+        ]
+      },
+      {
+        id: 13,
+        text: "Untuk setiap bilangan bulat positif $x, y$ didefinisikan $x \\triangle y = \\dfrac{xy}{y - x}$. Nilai $x$ yang memenuhi persamaan $(x \\triangle 6) = 4(x \\triangle 3)$ adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$9$" },
+          { key: "B", label: "$5$" },
+          { key: "C", label: "$4$" },
+          { key: "D", label: "$2$" }
+        ],
+        correct: "A",
+        discussion: [
+          "Substitusikan ke definisi $x \\triangle y = \\dfrac{xy}{y - x}$:",
+          "$$\\frac{6x}{6 - x} = 4 \\cdot \\frac{3x}{3 - x} = \\frac{12x}{3 - x}$$",
+          "Karena $x$ bilangan bulat positif ($x > 0$), bagi kedua ruas dengan $6x$:",
+          "$$\\frac{1}{6 - x} = \\frac{2}{3 - x}$$",
+          "Kalikan silang:",
+          "$$3 - x = 2(6 - x) \\Rightarrow 3 - x = 12 - 2x \\Rightarrow x = 9$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(A) $9$</strong>."
+        ]
+      },
+      {
+        id: 14,
+        text: "Suhu di kota Jakarta hari ini $28^{\\circ}\\text{C}$. Pada saat yang sama di kota London $30^{\\circ}\\text{C}$ di bawah suhu kota Jakarta. Suhu kota London adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$58^{\\circ}\\text{C}$" },
+          { key: "B", label: "$2^{\\circ}\\text{C}$" },
+          { key: "C", label: "$-2^{\\circ}\\text{C}$" },
+          { key: "D", label: "$-58^{\\circ}\\text{C}$" }
+        ],
+        correct: "C",
+        discussion: [
+          "Suhu di bawah suhu acuan berarti dikurangkan:",
+          "$$\\text{Suhu London} = 28^{\\circ}\\text{C} - 30^{\\circ}\\text{C} = -2^{\\circ}\\text{C}$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(C) $-2^{\\circ}\\text{C}$</strong>."
+        ]
+      },
+      {
+        id: 15,
+        text: 'Operasi "$\\triangle$" berarti kalikan bilangan pertama dengan $5$, kemudian jumlahkan hasilnya dengan $3$ kali bilangan kedua. Hasil dari $-7 \\triangle 2$ adalah...',
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$4$" },
+          { key: "B", label: "$-29$" },
+          { key: "C", label: "$-64$" },
+          { key: "D", label: "$-112$" }
+        ],
+        correct: "B",
+        discussion: [
+          "Berdasarkan definisi operasi: $m \\triangle n = m \\times 5 + 3 \\times n$.",
+          "Substitusikan $m = -7$ dan $n = 2$:",
+          "$$-7 \\triangle 2 = (-7 \\times 5) + (3 \\times 2)$$",
+          "$$= -35 + 6 = -29$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(B) $-29$</strong>."
+        ]
+      },
+      {
+        id: 16,
+        text: "Jika $A$, $B$, dan $C$ adalah bilangan positif, di mana $A \\oplus B = \\dfrac{A \\times B}{2B}$ dan $C^* = C + 4$. Hasil dari $(12^*) \\oplus 2$ adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$4$" },
+          { key: "B", label: "$6$" },
+          { key: "C", label: "$8$" },
+          { key: "D", label: "$10$" }
+        ],
+        correct: "C",
+        discussion: [
+          "Hitung $12^*$ terlebih dahulu menggunakan $C^* = C + 4$:",
+          "$$12^* = 12 + 4 = 16$$",
+          "Selanjutnya hitung $16 \\oplus 2$ dengan $A = 16$ dan $B = 2$:",
+          "$$16 \\oplus 2 = \\frac{16 \\times 2}{2 \\times 2} = \\frac{32}{4} = 8$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(C) $8$</strong>."
+        ]
+      },
+      {
+        id: 17,
+        text: "Untuk sembarang bilangan bulat $a$ dan $b$, diberikan $a * b$ artinya bilangan yang merupakan sisa $a(b + 2)$ dibagi oleh $7$. Maka bilangan yang ditunjukkan $4 * 9$ adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$2$" },
+          { key: "B", label: "$3$" },
+          { key: "C", label: "$4$" },
+          { key: "D", label: "$5$" }
+        ],
+        correct: "A",
+        discussion: [
+          "Hitung nilai $a(b + 2)$ untuk $a = 4$ dan $b = 9$:",
+          "$$4 \\times (9 + 2) = 4 \\times 11 = 44$$",
+          "Bagi $44$ dengan $7$ untuk mencari sisanya:",
+          "$$44 : 7 = 6 \\text{ sisa } 2 \\quad (\\text{karena } 6 \\times 7 = 42 \\text{ dan } 44 - 42 = 2)$$",
+          "Jadi, sisa pembagiannya adalah <strong>(A) $2$</strong>."
+        ]
+      },
+      {
+        id: 18,
+        text: "Dalam suatu permainan bila menang diberi nilai $4$, tetapi bila kalah diberi $-2$, dan bila seri diberi nilai $-1$. Suatu regu telah bermain sebanyak $48$ kali dengan $25$ kali menang dan $7$ kali seri, maka nilai yang diperoleh regu tersebut adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$93$" },
+          { key: "B", label: "$68$" },
+          { key: "C", label: "$61$" },
+          { key: "D", label: "$58$" }
+        ],
+        correct: "C",
+        discussion: [
+          "Tentukan banyak pertandingan kalah ($K$) dari total $48$ pertandingan:",
+          "$$K = 48 - (25 + 7) = 48 - 32 = 16 \\text{ kali kalah}$$",
+          "Hitung total nilai regu:",
+          "$$\\text{Nilai} = (25 \\times 4) + (7 \\times (-1)) + (16 \\times (-2))$$",
+          "$$= 100 - 7 - 32 = 61$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(C) $61$</strong>."
+        ]
+      },
+      {
+        id: 19,
+        text: "Berikut data prakiraan cuaca empat kota di Asia Tenggara. Perubahan suhu terkecil terjadi di kota...",
+        visualHtml: `
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-indigo-50 text-indigo-950">
+                <tr>
+                  <th class="py-2.5 px-3.5 border-b border-indigo-100">No</th>
+                  <th class="py-2.5 px-3.5 border-b border-indigo-100">Kota</th>
+                  <th class="py-2.5 px-3.5 border-b border-indigo-100">Cuaca</th>
+                  <th class="py-2.5 px-3.5 border-b border-indigo-100 text-center">Suhu Min</th>
+                  <th class="py-2.5 px-3.5 border-b border-indigo-100 text-center">Suhu Maks</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50/70">
+                  <td class="py-2.5 px-3.5">1</td>
+                  <td class="py-2.5 px-3.5 font-semibold">Jakarta</td>
+                  <td class="py-2.5 px-3.5">Hujan</td>
+                  <td class="py-2.5 px-3.5 text-center">$24^{\\circ}\\text{C}$</td>
+                  <td class="py-2.5 px-3.5 text-center">$33^{\\circ}\\text{C}$</td>
+                </tr>
+                <tr class="hover:bg-slate-50/70">
+                  <td class="py-2.5 px-3.5">2</td>
+                  <td class="py-2.5 px-3.5 font-semibold">Singapura</td>
+                  <td class="py-2.5 px-3.5">Hujan</td>
+                  <td class="py-2.5 px-3.5 text-center">$25^{\\circ}\\text{C}$</td>
+                  <td class="py-2.5 px-3.5 text-center">$33^{\\circ}\\text{C}$</td>
+                </tr>
+                <tr class="hover:bg-slate-50/70">
+                  <td class="py-2.5 px-3.5">3</td>
+                  <td class="py-2.5 px-3.5 font-semibold">Manila</td>
+                  <td class="py-2.5 px-3.5">Hujan</td>
+                  <td class="py-2.5 px-3.5 text-center">$24^{\\circ}\\text{C}$</td>
+                  <td class="py-2.5 px-3.5 text-center">$31^{\\circ}\\text{C}$</td>
+                </tr>
+                <tr class="hover:bg-slate-50/70">
+                  <td class="py-2.5 px-3.5">4</td>
+                  <td class="py-2.5 px-3.5 font-semibold">Bangkok</td>
+                  <td class="py-2.5 px-3.5">Berawan</td>
+                  <td class="py-2.5 px-3.5 text-center">$25^{\\circ}\\text{C}$</td>
+                  <td class="py-2.5 px-3.5 text-center">$35^{\\circ}\\text{C}$</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "A", label: "Jakarta" },
+          { key: "B", label: "Singapura" },
+          { key: "C", label: "Manila" },
+          { key: "D", label: "Bangkok" }
+        ],
+        correct: "C",
+        discussion: [
+          "Hitung perubahan suhu ($T_{\\text{maks}} - T_{\\text{min}}$) setiap kota:",
+          "• Jakarta: $33^{\\circ}\\text{C} - 24^{\\circ}\\text{C} = 9^{\\circ}\\text{C}$",
+          "• Singapura: $33^{\\circ}\\text{C} - 25^{\\circ}\\text{C} = 8^{\\circ}\\text{C}$",
+          "• Manila: $31^{\\circ}\\text{C} - 24^{\\circ}\\text{C} = 7^{\\circ}\\text{C}$",
+          "• Bangkok: $35^{\\circ}\\text{C} - 25^{\\circ}\\text{C} = 10^{\\circ}\\text{C}$",
+          "Perubahan suhu terkecil adalah $7^{\\circ}\\text{C}$ di kota <strong>(C) Manila</strong>."
+        ]
+      },
+      {
+        id: 20,
+        text: "Diketahui nilai $a = 3$, $b = -1$, dan $c = -2$, maka hasil dari $2a + b - 4c$ adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$3$" },
+          { key: "B", label: "$13$" },
+          { key: "C", label: "$17$" },
+          { key: "D", label: "$20$" }
+        ],
+        correct: "B",
+        discussion: [
+          "Substitusikan nilai $a = 3$, $b = -1$, dan $c = -2$ ke bentuk aljabar:",
+          "$$2a + b - 4c = 2(3) + (-1) - 4(-2)$$",
+          "$$= 6 - 1 + 8$$",
+          "$$= 5 + 8 = 13$$",
+          "Jadi, pilihan yang sesuai adalah <strong>(B) $13$</strong>."
+        ]
+      },
+      {
+        id: 21,
+        text: "Bus Trans Jakarta berisi penumpang berangkat dari terminal ke pasar. Di halte pertama turun $4$ orang, di halte kedua naik $2$ orang, sampai di pasar ternyata ada $15$ orang. Berapa banyak penumpang yang naik pada terminal?",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$17$" },
+          { key: "B", label: "$15$" },
+          { key: "C", label: "$13$" },
+          { key: "D", label: "$11$" }
+        ],
+        correct: "A",
+        discussion: [
+          "Misalkan banyak penumpang yang naik di terminal adalah $x$ orang:",
+          "• Setelah halte 1 (turun $4$): $x - 4$",
+          "• Setelah halte 2 (naik $2$): $x - 4 + 2 = x - 2$",
+          "• Sampai di pasar ada $15$ orang: $x - 2 = 15 \\Rightarrow x = 17$.",
+          "Jadi, pilihan yang sesuai adalah <strong>(A) $17$</strong>."
+        ]
+      },
+      {
+        id: 22,
+        text: "Dalam kompetisi Olimpiade Matematika, setiap butir soal dijawab benar diberi skor $5$, salah $-2$, dan tidak dijawab $-1$. Dari $40$ butir soal yang disediakan, Andi menjawab benar $30$ butir soal dan salah $6$ butir soal. Skor yang diperoleh Andi adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$140$" },
+          { key: "B", label: "$134$" },
+          { key: "C", label: "$130$" },
+          { key: "D", label: "$125$" }
+        ],
+        correct: "B",
+        discussion: [
+          "Hitung masing-masing skor Andi dari $40$ soal:",
+          "• Benar $30$ soal: $30 \\times 5 = 150$",
+          "• Salah $6$ soal: $6 \\times (-2) = -12$",
+          "• Tidak dijawab: $40 - (30 + 6) = 4$ soal $\\rightarrow 4 \\times (-1) = -4$",
+          "Skor total Andi $= 150 + (-12) + (-4) = 134$.",
+          "Jadi, pilihan yang sesuai adalah <strong>(B) $134$</strong>."
+        ]
+      },
+      {
+        id: 23,
+        text: "Paman memiliki kebun jeruk dengan luas $1$ hektar. Setiap $6$ bulan, paman dapat memanen jeruk sebanyak $45$ kuintal dan $1$ pohon jeruk mampu menghasilkan sekitar $30\\text{ kg}$ jeruk. Agar hasil panen selalu maksimal, paman memberi pupuk untuk setiap pohon sebanyak $200\\text{ gram}$ setiap bulan. Banyak pupuk yang dibutuhkan paman selama $6$ bulan adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$30\\text{ kg}$" },
+          { key: "B", label: "$120\\text{ kg}$" },
+          { key: "C", label: "$180\\text{ kg}$" },
+          { key: "D", label: "$200\\text{ kg}$" }
+        ],
+        correct: "C",
+        discussion: [
+          "1) Total panen $6$ bulan $= 45 \\text{ kuintal} = 45 \\times 100\\text{ kg} = 4.500\\text{ kg}$.",
+          "2) Banyak pohon jeruk $= \\dfrac{4.500\\text{ kg}}{30\\text{ kg/pohon}} = 150 \\text{ pohon}$.",
+          "3) Kebutuhan pupuk tiap bulan $= 150 \\times 200 \\text{ gram} = 30.000 \\text{ gram} = 30\\text{ kg}$.",
+          "4) Kebutuhan pupuk selama $6$ bulan $= 30\\text{ kg} \\times 6 = 180\\text{ kg}$.",
+          "Jadi, pilihan yang sesuai adalah <strong>(C) $180\\text{ kg}$</strong>."
+        ]
+      },
+      {
+        id: 24,
+        text: "Pak guru membuat permainan untuk materi operasi bilangan bulat dengan menggunakan bola berwarna: bola merah diberi skor $-2$, bola kuning diberi skor $2$, dan bola hijau diberi skor $5$. Setiap kelompok mengambil $10$ bola secara acak, hasil pengambilan setiap kelompok ditulis dalam tabel berikut.<br/><br/>Setiap pengambilan bola dikalikan dengan skor dari setiap warna bola, kemudian hasilnya dijumlahkan. Berdasarkan keterangan tersebut, manakah pernyataan yang benar?<br/>1. Kelompok 4 memperoleh skor akhir yang paling rendah<br/>2. Selisih skor yang diperoleh kelompok 2 dan kelompok 4 adalah $7$<br/>3. Kelompok 3 memperoleh skor akhir paling tinggi dibanding kelompok lain<br/>4. Skor akhir yang diperoleh kelompok 1 adalah $14$",
+        visualHtml: `
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-center border-collapse">
+              <thead class="bg-slate-100 text-slate-800">
+                <tr>
+                  <th class="py-2.5 px-3.5 border-b text-left">KELOMPOK</th>
+                  <th class="py-2.5 px-3.5 border-b text-rose-700">BOLA MERAH</th>
+                  <th class="py-2.5 px-3.5 border-b text-amber-700">BOLA KUNING</th>
+                  <th class="py-2.5 px-3.5 border-b text-emerald-700">BOLA HIJAU</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-2.5 px-3.5 text-left font-semibold">KELOMPOK 1</td>
+                  <td class="py-2.5 px-3.5">4</td>
+                  <td class="py-2.5 px-3.5">3</td>
+                  <td class="py-2.5 px-3.5">3</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 text-left font-semibold">KELOMPOK 2</td>
+                  <td class="py-2.5 px-3.5">3</td>
+                  <td class="py-2.5 px-3.5">5</td>
+                  <td class="py-2.5 px-3.5">2</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 text-left font-semibold">KELOMPOK 3</td>
+                  <td class="py-2.5 px-3.5">3</td>
+                  <td class="py-2.5 px-3.5">4</td>
+                  <td class="py-2.5 px-3.5">3</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3.5 text-left font-semibold">KELOMPOK 4</td>
+                  <td class="py-2.5 px-3.5">4</td>
+                  <td class="py-2.5 px-3.5">4</td>
+                  <td class="py-2.5 px-3.5">2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { key: "A", label: "Pernyataan 1 dan 2" },
+          { key: "B", label: "Pernyataan 1 dan 3" },
+          { key: "C", label: "Pernyataan 2 dan 3" },
+          { key: "D", label: "Pernyataan 3 dan 4" }
+        ],
+        correct: "B",
+        discussion: [
+          "Hitung skor akhir tiap kelompok:",
+          "• Kelompok 1: $4(-2) + 3(2) + 3(5) = -8 + 6 + 15 = 13$ (Pernyataan 4 salah)",
+          "• Kelompok 2: $3(-2) + 5(2) + 2(5) = -6 + 10 + 10 = 14$",
+          "• Kelompok 3: $3(-2) + 4(2) + 3(5) = -6 + 8 + 15 = 17$ (Pernyataan 3 benar)",
+          "• Kelompok 4: $4(-2) + 4(2) + 2(5) = -8 + 8 + 10 = 10$ (Pernyataan 1 benar)",
+          "Selisih Kelompok 2 dan Kelompok 4 $= 14 - 10 = 4$ (Pernyataan 2 salah).",
+          "Jadi, pernyataan yang benar adalah <strong>(B) Pernyataan 1 dan 3</strong>."
+        ]
+      },
+      {
+        id: 25,
+        text: "Sebuah kapal selam mula-mula berada pada kedalaman $120\\text{ meter}$ di bawah permukaan laut ($-120\\text{ m}$). Kapal selam tersebut turun lagi sejauh $45\\text{ meter}$, kemudian naik sejauh $78\\text{ meter}$. Posisi kedalaman kapal selam sekarang adalah...",
+        visualHtml: null,
+        options: [
+          { key: "A", label: "$87\\text{ meter}$ di bawah permukaan laut ($-87\\text{ m}$)" },
+          { key: "B", label: "$243\\text{ meter}$ di bawah permukaan laut ($-243\\text{ m}$)" },
+          { key: "C", label: "$87\\text{ meter}$ di atas permukaan laut ($+87\\text{ m}$)" },
+          { key: "D", label: "$93\\text{ meter}$ di bawah permukaan laut ($-93\\text{ m}$)" }
+        ],
+        correct: "A",
+        discussion: [
+          "Nyatakan posisi di bawah permukaan laut dengan bilangan bulat negatif dan gerakan naik dengan tanda positif:",
+          "• Posisi awal $= -120\\text{ m}$",
+          "• Turun $45\\text{ m}$ berarti ditambah $(-45)$",
+          "• Naik $78\\text{ m}$ berarti ditambah $(+78)$",
+          "Hitung posisi akhir:",
+          "$$-120 + (-45) + 78 = -165 + 78 = -87\\text{ m}$$",
+          "Artinya kapal selam berada pada $87\\text{ meter}$ di bawah permukaan laut.",
+          "Jadi, pilihan yang sesuai adalah <strong>(A) $87\\text{ meter}$ di bawah permukaan laut ($-87\\text{ m}$)</strong>."
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. STATE & PERSISTENCE (LOCALSTORAGE + RESILIENT OFFLINE/RELOAD)
+     * =========================================================================
+     */
+    const STORAGE_KEY = "kuis_bilangan_bulat_smp_25_v1";
+
+    function createDefaultState() {
+      return {
+        participantName: "",
+        currentIndex: 0,
+        answers: {}, // { [questionId]: "A" | "B" | "C" | "D" }
+        showSummary: false,
+        updatedAt: Date.now()
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          participantName: typeof parsed.participantName === "string" ? parsed.participantName : "",
+          currentIndex:
+            typeof parsed.currentIndex === "number" &&
+            parsed.currentIndex >= 0 &&
+            parsed.currentIndex < QUESTIONS.length
+              ? parsed.currentIndex
+              : 0,
+          answers: parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {},
+          showSummary: Boolean(parsed.showSummary),
+          updatedAt: parsed.updatedAt || Date.now()
+        };
+      } catch (err) {
+        console.warn("Gagal membaca penyimpanan lokal, menggunakan state baru:", err);
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let saveToastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toastBanner");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(saveToastTimer);
+      saveToastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    function updateNetworkBadge() {
+      const dot = document.getElementById("saveDot");
+      const text = document.getElementById("saveText");
+      const badge = document.getElementById("saveStatusBadge");
+      const isOnline = navigator.onLine;
+
+      if (isOnline) {
+        badge.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        if (text) text.textContent = "Tersimpan Lokal";
+      } else {
+        badge.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-50 text-amber-800 border border-amber-300";
+        dot.className = "w-2 h-2 rounded-full bg-amber-500";
+        if (text) text.textContent = "Offline • Aman Tersimpan";
+      }
+    }
+
+    function saveState(notify = false) {
+      state.updatedAt = Date.now();
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateNetworkBadge();
+        if (notify) {
+          showToast("Jawaban tersimpan otomatis di perangkat");
+        }
+      } catch (err) {
+        console.error("Gagal menyimpan ke localStorage:", err);
+        showToast("Peringatan: Penyimpanan browser penuh/terbatas");
+      }
+    }
+
+    // Ensure latest state is flushed before page unload/reload
+    window.addEventListener("beforeunload", () => {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, updatedAt: Date.now() }));
+      } catch (_) {}
+    });
+
+    window.addEventListener("online", () => {
+      updateNetworkBadge();
+      showToast("Koneksi kembali terhubung • Jawaban tetap aman");
+    });
+
+    window.addEventListener("offline", () => {
+      updateNetworkBadge();
+      showToast("Jaringan terputus • Lanjutkan mengerjakan, jawaban tetap tersimpan!");
+    });
+
+    /**
+     * =========================================================================
+     * 3. RENDERING & MATHJAX TYPESETTING
+     * =========================================================================
+     */
+    function computeStats() {
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      for (const q of QUESTIONS) {
+        const picked = state.answers[q.id];
+        if (picked) {
+          answered++;
+          if (picked === q.correct) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      }
+
+      const unanswered = QUESTIONS.length - answered;
+      const score = correct * 4;
+      const maxScore = QUESTIONS.length * 4;
+      const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const progressPercent = Math.round((answered / QUESTIONS.length) * 100);
+
+      return {
+        answered,
+        correct,
+        wrong,
+        unanswered,
+        score,
+        maxScore,
+        accuracy,
+        progressPercent
+      };
+    }
+
+    function typesetMath() {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+        window.MathJax.typesetPromise().catch((err) => {
+          console.warn("MathJax typeset warning:", err);
+        });
+      }
+    }
+
+    function renderStatsHeader() {
+      const stats = computeStats();
+      document.getElementById("statAnswered").textContent = `${stats.answered} / ${QUESTIONS.length}`;
+      document.getElementById("statCorrect").textContent = `${stats.correct}`;
+      document.getElementById("statWrong").textContent = `${stats.wrong}`;
+      document.getElementById("statAccuracy").textContent = `${stats.accuracy}%`;
+      document.getElementById("progressPercentText").textContent = `${stats.progressPercent}%`;
+      document.getElementById("progressBarFill").style.width = `${stats.progressPercent}%`;
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById("questionPalette");
+      palette.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const picked = state.answers[q.id];
+        const isCurrent = idx === state.currentIndex && !state.showSummary;
+
+        let btnClasses = "h-10 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center justify-center cursor-pointer ";
+
+        if (isCurrent) {
+          btnClasses += "bg-indigo-600 text-white border-indigo-700 ring-2 ring-indigo-300 shadow-xs";
+        } else if (picked === q.correct) {
+          btnClasses += "bg-emerald-100 text-emerald-800 border-emerald-400 hover:bg-emerald-200";
+        } else if (picked && picked !== q.correct) {
+          btnClasses += "bg-rose-100 text-rose-800 border-rose-400 hover:bg-rose-200";
+        } else {
+          btnClasses += "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = btnClasses;
+        btn.textContent = q.id;
+        btn.setAttribute("aria-label", `Soal nomor ${q.id}`);
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          state.showSummary = false;
+          saveState(false);
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        palette.appendChild(btn);
+      });
+    }
+
+    function renderActiveQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const userAnswer = state.answers[q.id] || null;
+      const isAnswered = userAnswer !== null;
+      const isCorrect = isAnswered && userAnswer === q.correct;
+
+      // Re-trigger subtle fade animation on card body
+      const cardBody = document.getElementById("questionCardBody");
+      cardBody.classList.remove("animate-fade-up");
+      void cardBody.offsetWidth;
+      cardBody.classList.add("animate-fade-up");
+
+      // Badges
+      document.getElementById("questionNumberBadge").textContent = `Soal ${q.id} dari ${QUESTIONS.length}`;
+
+      const statusPill = document.getElementById("questionStatusPill");
+      if (!isAnswered) {
+        statusPill.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200/80 text-slate-600";
+        statusPill.textContent = "Belum Dijawab";
+      } else if (isCorrect) {
+        statusPill.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300";
+        statusPill.textContent = "✓ Jawaban Benar";
+      } else {
+        statusPill.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300";
+        statusPill.textContent = "✕ Jawaban Salah";
+      }
+
+      // Question text
+      document.getElementById("questionText").innerHTML = q.text;
+
+      // Optional visual / table
+      const visualContainer = document.getElementById("questionVisualContainer");
+      if (q.visualHtml) {
+        visualContainer.innerHTML = q.visualHtml;
+        visualContainer.classList.remove("hidden");
+      } else {
+        visualContainer.innerHTML = "";
+        visualContainer.classList.add("hidden");
+      }
+
+      // Options list
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const isSelected = userAnswer === opt.key;
+        const isRightOption = opt.key === q.correct;
+
+        let cardStyle = "border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-800";
+        let badgeStyle = "bg-slate-100 text-slate-700 border-slate-300";
+        let trailingBadge = "";
+
+        if (isAnswered) {
+          if (isRightOption) {
+            cardStyle = "border-emerald-500 bg-emerald-50/90 text-emerald-950 ring-1 ring-emerald-500";
+            badgeStyle = "bg-emerald-600 text-white border-emerald-600";
+            trailingBadge = `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shrink-0">Benar</span>`;
+          } else if (isSelected && !isRightOption) {
+            cardStyle = "border-rose-500 bg-rose-50/90 text-rose-950 ring-1 ring-rose-500";
+            badgeStyle = "bg-rose-600 text-white border-rose-600";
+            trailingBadge = `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white shrink-0">Pilihanmu (Salah)</span>`;
+          } else {
+            cardStyle = "border-slate-200 bg-slate-50/60 text-slate-500 opacity-80";
+            badgeStyle = "bg-slate-100 text-slate-500 border-slate-200";
+          }
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-center justify-between gap-3 cursor-pointer ${cardStyle}`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-8 h-8 rounded-lg border font-bold text-sm flex items-center justify-center shrink-0 ${badgeStyle}">
+              ${opt.key}
+            </span>
+            <span class="text-sm sm:text-base font-medium leading-snug">${opt.label}</span>
+          </div>
+          ${trailingBadge}
+        `;
+
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = opt.key;
+          saveState(true);
+          renderAll();
+        });
+
+        optionsList.appendChild(btn);
+      });
+
+      // Instant Feedback & Discussion
+      const feedbackContainer = document.getElementById("feedbackContainer");
+      const feedbackBanner = document.getElementById("feedbackBanner");
+      const feedbackIcon = document.getElementById("feedbackIcon");
+      const feedbackTitle = document.getElementById("feedbackTitle");
+      const feedbackSubtitle = document.getElementById("feedbackSubtitle");
+      const feedbackCorrectBadge = document.getElementById("feedbackCorrectAnswerBadge");
+      const discussionContent = document.getElementById("discussionContent");
+
+      if (isAnswered) {
+        feedbackContainer.classList.remove("hidden");
+
+        if (isCorrect) {
+          feedbackContainer.className = "mt-6 rounded-2xl border border-emerald-300 overflow-hidden animate-fade-up";
+          feedbackBanner.className = "px-4 sm:px-5 py-3.5 bg-emerald-100/90 text-emerald-950 flex flex-wrap items-center justify-between gap-2";
+          feedbackIcon.textContent = "✅";
+          feedbackTitle.textContent = "BENAR! Jawabanmu tepat.";
+          feedbackSubtitle.textContent = "Perhatikan langkah pembahasan di bawah untuk memperkuat pemahaman.";
+        } else {
+          feedbackContainer.className = "mt-6 rounded-2xl border border-rose-300 overflow-hidden animate-fade-up";
+          feedbackBanner.className = "px-4 sm:px-5 py-3.5 bg-rose-100/90 text-rose-950 flex flex-wrap items-center justify-between gap-2";
+          feedbackIcon.textContent = "❌";
+          feedbackTitle.textContent = `SALAH! Kamu memilih (${userAnswer}).`;
+          feedbackSubtitle.textContent = "Pelajari pembahasan berikut agar tidak keliru pada soal serupa.";
+        }
+
+        feedbackCorrectBadge.textContent = `Jawaban Benar: (${q.correct})`;
+
+        discussionContent.innerHTML = q.discussion
+          .map((line) => `<p class="leading-relaxed">${line}</p>`)
+          .join("");
+      } else {
+        feedbackContainer.classList.add("hidden");
+        feedbackCorrectBadge.textContent = "";
+        discussionContent.innerHTML = "";
+      }
+
+      // Prev / Next button states
+      document.getElementById("btnPrevQuestion").disabled = state.currentIndex === 0;
+      document.getElementById("btnNextQuestion").disabled = state.currentIndex === QUESTIONS.length - 1;
+
+      typesetMath();
+    }
+
+    function renderSummarySection() {
+      const summarySection = document.getElementById("summarySection");
+      const quizWorkspace = document.getElementById("quizWorkspace");
+
+      if (!state.showSummary) {
+        summarySection.classList.add("hidden");
+        quizWorkspace.classList.remove("hidden");
+        return;
+      }
+
+      summarySection.classList.remove("hidden");
+      quizWorkspace.classList.add("hidden");
+
+      const stats = computeStats();
+      const displayName = state.participantName.trim() || "Peserta (Belum Diisi)";
+
+      document.getElementById("summarySubtitle").innerHTML = `
+        Peserta: <span class="font-semibold text-slate-800">${escapeHtml(displayName)}</span> • Total 25 Soal
+      `;
+      document.getElementById("summaryRawScore").textContent = `${stats.score} / ${stats.maxScore}`;
+
+      let predicate = "Ayo mulai kerjakan soal!";
+      if (stats.answered > 0) {
+        const pctOfMax = Math.round((stats.score / stats.maxScore) * 100);
+        if (pctOfMax >= 84) predicate = "Predikat: Sangat Baik / Istimewa";
+        else if (pctOfMax >= 68) predicate = "Predikat: Baik — Tingkatkan lagi!";
+        else if (pctOfMax >= 50) predicate = "Predikat: Cukup — Cermati pembahasan";
+        else predicate = "Predikat: Perlu Latihan — Ulangi & pelajari konsep";
+      }
+      document.getElementById("summaryGradeText").textContent = predicate;
+
+      document.getElementById("summaryBreakdown").textContent =
+        `${stats.correct} Benar • ${stats.wrong} Salah • ${stats.unanswered} Kosong`;
+
+      const summaryGrid = document.getElementById("summaryGrid");
+      summaryGrid.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const picked = state.answers[q.id];
+        let cls = "py-2.5 rounded-xl border text-xs font-bold flex flex-col items-center justify-center gap-0.5 cursor-pointer transition ";
+        let mark = "—";
+
+        if (picked === q.correct) {
+          cls += "bg-emerald-50 border-emerald-400 text-emerald-800 hover:bg-emerald-100";
+          mark = "✓";
+        } else if (picked) {
+          cls += "bg-rose-50 border-rose-400 text-rose-800 hover:bg-rose-100";
+          mark = "✕";
+        } else {
+          cls += "bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100";
+          mark = "—";
+        }
+
+        const itemBtn = document.createElement("button");
+        itemBtn.type = "button";
+        itemBtn.className = cls;
+        itemBtn.innerHTML = `<span>${q.id}</span><span class="text-[10px]">${mark}</span>`;
+        itemBtn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          state.showSummary = false;
+          saveState(false);
+          renderAll();
+        });
+        summaryGrid.appendChild(itemBtn);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      renderStatsHeader();
+      renderPalette();
+      renderSummarySection();
+      if (!state.showSummary) {
+        renderActiveQuestion();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 4. EVENT LISTENERS & INITIALIZATION
+     * =========================================================================
+     */
+    function initEvents() {
+      const nameInput = document.getElementById("participantName");
+      nameInput.value = state.participantName;
+      nameInput.addEventListener("input", (e) => {
+        state.participantName = e.target.value;
+        saveState(false);
+      });
+
+      document.getElementById("btnPrevQuestion").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          saveState(false);
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("btnNextQuestion").addEventListener("click", () => {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          saveState(false);
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("btnToggleSummary").addEventListener("click", () => {
+        state.showSummary = !state.showSummary;
+        saveState(false);
+        renderAll();
+      });
+
+      document.getElementById("btnBackToQuiz").addEventListener("click", () => {
+        state.showSummary = false;
+        saveState(false);
+        renderAll();
+      });
+
+      // Reset Modal Controls
+      const resetModal = document.getElementById("resetModal");
+      document.getElementById("btnOpenResetModal").addEventListener("click", () => {
+        resetModal.classList.remove("hidden");
+        resetModal.classList.add("flex");
+      });
+
+      document.getElementById("btnCancelReset").addEventListener("click", () => {
+        resetModal.classList.add("hidden");
+        resetModal.classList.remove("flex");
+      });
+
+      resetModal.addEventListener("click", (e) => {
+        if (e.target === resetModal) {
+          resetModal.classList.add("hidden");
+          resetModal.classList.remove("flex");
+        }
+      });
+
+      document.getElementById("btnConfirmReset").addEventListener("click", () => {
+        const savedName = state.participantName;
+        state = createDefaultState();
+        state.participantName = savedName;
+        saveState(false);
+        resetModal.classList.add("hidden");
+        resetModal.classList.remove("flex");
+        renderAll();
+        showToast("Kuis berhasil direset ke soal nomor 1");
+      });
+
+      // Keyboard Left/Right navigation when not typing in an input
+      document.addEventListener("keydown", (e) => {
+        const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+        if (activeTag === "input" || activeTag === "textarea") return;
+        if (!resetModal.classList.contains("hidden")) return;
+
+        if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+          state.showSummary = false;
+          state.currentIndex--;
+          saveState(false);
+          renderAll();
+        } else if (e.key === "ArrowRight" && state.currentIndex < QUESTIONS.length - 1) {
+          state.showSummary = false;
+          state.currentIndex++;
+          saveState(false);
+          renderAll();
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateNetworkBadge();
+      initEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

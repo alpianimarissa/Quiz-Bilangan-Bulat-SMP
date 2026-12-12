@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi &amp; Contoh Soal Bilangan Bulat Matematika SMP/MTs</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Configure MathJax for clean mathematical notation -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold text-lg flex items-center justify-center shrink-0 shadow-xs">
+          ℤ
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">
+            Bilangan Bulat — Materi &amp; Contoh Soal SMP/MTs
+          </h1>
+          <p class="text-xs text-slate-500 hidden sm:block">
+            Tujuan • Konsep &amp; Sifat • Urutan Operasi • Contoh Soal &amp; Pembahasan
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Jump Navigation -->
+      <nav aria-label="Navigasi Bagian" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="#tujuan" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+          Tujuan
+        </a>
+        <a href="#materi" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+          Materi
+        </a>
+        <a href="#contoh-soal" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+          Contoh Soal
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+    <!-- Hero / Document Banner -->
+    <section class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 text-white rounded-3xl p-6 sm:p-8 shadow-md">
+      <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-indigo-50 mb-3">
+        Matematika Dasar SMP/MTs • Himpunan $\mathbb{Z}$
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+        Panduan Belajar Bilangan Bulat
+      </h2>
+
+      <!-- Table of Contents Pills -->
+      <div class="mt-6 pt-5 border-t border-white/15 flex flex-wrap gap-2 text-xs font-semibold">
+        <a href="#tujuan" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">1. Tujuan Pembelajaran</a>
+        <a href="#pengertian-bilangan-bulat" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">2. Pengertian &amp; Simbol $\mathbb{Z}$</a>
+        <a href="#sifat-bilangan-bulat" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">3. Sifat-Sifat Bilangan Bulat</a>
+        <a href="#hirarki-operasi" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">4. Urutan Tingkatan Operasi</a>
+        <a href="#aturan-tanda" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition">5. Aturan Tanda Kali &amp; Bagi</a>
+        <a href="#contoh-soal" class="px-3 py-1.5 rounded-xl bg-amber-400/90 text-slate-950 hover:bg-amber-300 transition">6. Contoh Soal &amp; Pembahasan</a>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 1: TUJUAN PEMBELAJARAN
+    ====================================================================== -->
+    <section id="tujuan" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center">
+          1
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Tujuan Pembelajaran</h2>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+        Setelah mempelajari materi dan contoh soal bilangan bulat ini, diharapkan peserta didik mampu:
+      </p>
+
+      <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+        <li class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+          <span>Memahami konsep dan kedudukan <strong>bilangan bulat positif</strong>, <strong>nol ($0$)</strong>, dan <strong>bilangan bulat negatif</strong> yang disimbolkan dengan $\mathbb{Z}$ (<em>Zahlen</em> / <em>Zero</em>).</span>
+        </li>
+        <li class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+          <span>Menerapkan <strong>sifat-sifat bilangan bulat</strong> (tertutup, komutatif, asosiatif, identitas, invers, distributif, dan sifat pembagian dengan nol) secara tepat dalam perhitungan.</span>
+        </li>
+        <li class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+          <span>Menyelesaikan operasi hitung campuran sesuai <strong>urutan tingkatan operasi (hirarki)</strong> serta aturan tanda perkalian dan pembagian bilangan positif maupun negatif.</span>
+        </li>
+        <li class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+          <span>Menggunakan aturan dan kreativitas berpikir untuk menyelesaikan masalah kontekstual (suhu, selisih, skor kompetisi, tabel data, dan operasi bilangan buatan) yang berkaitan dengan urutan dan operasi bilangan bulat.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 2: MATERI LENGKAP
+    ====================================================================== -->
+    <div id="materi" class="space-y-8">
+
+      <!-- 2. Pengertian Bilangan Bulat -->
+      <section id="pengertian-bilangan-bulat" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center">
+            2
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Pengertian Bilangan Bulat</h2>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+          <strong>Bilangan bulat</strong> terdiri atas <strong>bilangan bulat positif</strong>, <strong>nol</strong>, dan <strong>bilangan bulat negatif</strong>. Himpunan bilangan bulat disimbolkan dengan huruf kapital $\mathbb{Z}$:
+        </p>
+
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 text-center text-sm sm:text-base font-medium text-indigo-950 mb-4 overflow-x-auto">
+          $$\mathbb{Z} = \{\dots, -4, -3, -2, -1, 0, 1, 2, 3, 4, \dots\}$$
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-rose-700 mb-1">Bilangan Bulat Negatif</div>
+            <p class="text-slate-600">Terletak di sebelah kiri nol pada garis bilangan: $-1, -2, -3, \dots$</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-800 mb-1">Nol ($0$)</div>
+            <p class="text-slate-600">Bilangan netral yang memisahkan bilangan bulat negatif dan positif.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-emerald-700 mb-1">Bilangan Bulat Positif</div>
+            <p class="text-slate-600">Terletak di sebelah kanan nol pada garis bilangan: $1, 2, 3, 4, \dots$</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Sifat-Sifat Bilangan Bulat -->
+      <section id="sifat-bilangan-bulat" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center">
+            3
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Sifat-Sifat Bilangan Bulat</h2>
+        </div>
+
+        <div class="space-y-4 text-sm sm:text-base text-slate-700">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 mb-1">1. Sifat Tertutup</h3>
+            <p class="text-slate-600 mb-2">Jika $a$ dan $b$ adalah bilangan bulat, maka hasil $a + b$ dan $a \times b$ juga merupakan bilangan bulat.</p>
+            <div class="text-sm font-medium text-indigo-900">
+              $a + b \in \mathbb{Z}$ dan $a \times b \in \mathbb{Z}$
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 mb-1">2. Sifat Komutatif (Pertukaran Tempat)</h3>
+            <p class="text-slate-600 mb-2">Berlaku pada operasi penjumlahan dan perkalian:</p>
+            <div class="text-sm font-medium text-indigo-900 space-y-1">
+              <div>$a + b = b + a$</div>
+              <div>$a \times b = b \times a$</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 mb-1">3. Sifat Asosiatif (Pengelompokan)</h3>
+            <p class="text-slate-600 mb-2">Berlaku pada operasi penjumlahan dan perkalian:</p>
+            <div class="text-sm font-medium text-indigo-900 space-y-1">
+              <div>$(a + b) + c = a + (b + c)$</div>
+              <div>$(a \times b) \times c = a \times (b \times c)$</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 mb-1">4. Mempunyai Elemen Identitas</h3>
+            <ul class="list-disc pl-5 text-slate-600 space-y-1">
+              <li>Identitas penjumlahan adalah $0$: $a + 0 = 0 + a = a$.</li>
+              <li>Identitas perkalian adalah $1$: $a \times 1 = 1 \times a = a$.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 mb-1">5. Mempunyai Elemen Invers (Lawan / Kebalikan)</h3>
+            <ul class="list-disc pl-5 text-slate-600 space-y-1">
+              <li>Invers penjumlahan dari $a$ adalah $-a$, sehingga $a + (-a) = (-a) + a = 0$.</li>
+              <li>Invers perkalian dari $a \neq 0$ adalah $\dfrac{1}{a}$, sehingga $a \times \dfrac{1}{a} = \dfrac{1}{a} \times a = 1$.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 mb-1">6. Sifat Distributif (Penyebaran)</h3>
+            <p class="text-slate-600 mb-2">Perkalian menyebar terhadap penjumlahan dan pengurangan:</p>
+            <div class="text-sm font-medium text-indigo-900 space-y-1">
+              <div>$a \times (b \pm c) = (a \times b) \pm (a \times c)$</div>
+              <div>$(a \pm b) \times c = (a \times c) \pm (b \times c)$</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 mb-1">7. Hasil Kali Nol &amp; Tidak Ada Pembagi Nol</h3>
+            <p class="text-slate-600">
+              Jika $a \times b = 0$, maka $a = 0$ atau $b = 0$. Sebaliknya, pembagian dengan nol ($\dfrac{a}{0}$) tidak terdefinisi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Hirarki (Urutan Tingkatan) Pada Operasi Bilangan -->
+      <section id="hirarki-operasi" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center">
+            4
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Urutan Tingkatan (Hirarki) Pada Operasi Bilangan</h2>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+          Urutan tingkatan operasi disepakati agar setiap orang memperoleh hasil yang sama pada perhitungan campuran:
+        </p>
+
+        <ol class="space-y-2.5 text-sm sm:text-base text-slate-700">
+          <li class="flex items-center gap-3 p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100">
+            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">1</span>
+            <span>Kerjakan operasi bilangan yang berada <strong>di dalam tanda kurung</strong> terlebih dahulu.</span>
+          </li>
+          <li class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="w-7 h-7 rounded-lg bg-slate-700 text-white font-bold text-xs flex items-center justify-center shrink-0">2</span>
+            <span>Kerjakan operasi <strong>perpangkatan / penarikan akar</strong>.</span>
+          </li>
+          <li class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="w-7 h-7 rounded-lg bg-slate-700 text-white font-bold text-xs flex items-center justify-center shrink-0">3</span>
+            <span>Kerjakan operasi <strong>perkalian dan pembagian</strong> (dari kiri ke kanan).</span>
+          </li>
+          <li class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="w-7 h-7 rounded-lg bg-slate-700 text-white font-bold text-xs flex items-center justify-center shrink-0">4</span>
+            <span>Kerjakan operasi <strong>penjumlahan dan pengurangan</strong> (dari kiri ke kanan).</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 5. Perkalian dan Pembagian Bilangan Positif / Negatif -->
+      <section id="aturan-tanda" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center">
+            5
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Perkalian dan Pembagian Bilangan Positif atau Negatif</h2>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+          Untuk $a$ dan $b$ bilangan bulat positif, aturan tanda pada perkalian dan pembagian adalah:
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-900">
+              <tr>
+                <th class="py-3 px-4 border-b">Perkalian</th>
+                <th class="py-3 px-4 border-b">Tanda Hasil Kali</th>
+                <th class="py-3 px-4 border-b">Pembagian</th>
+                <th class="py-3 px-4 border-b">Tanda Hasil Bagi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-2.5 px-4 font-medium">$(a) \times (b) = ab$</td>
+                <td class="py-2.5 px-4 text-emerald-700 font-semibold">$(\text{positif}) \times (\text{positif}) = (\text{positif})$</td>
+                <td class="py-2.5 px-4 font-medium">$(a) : (b) = a : b$</td>
+                <td class="py-2.5 px-4 text-emerald-700 font-semibold">$(\text{positif}) : (\text{positif}) = (\text{positif})$</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">$(-a) \times (b) = -(ab)$</td>
+                <td class="py-2.5 px-4 text-rose-700 font-semibold">$(\text{negatif}) \times (\text{positif}) = (\text{negatif})$</td>
+                <td class="py-2.5 px-4 font-medium">$(-a) : (b) = -(a : b)$</td>
+                <td class="py-2.5 px-4 text-rose-700 font-semibold">$(\text{negatif}) : (\text{positif}) = (\text{negatif})$</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">$(a) \times (-b) = -(ab)$</td>
+                <td class="py-2.5 px-4 text-rose-700 font-semibold">$(\text{positif}) \times (\text{negatif}) = (\text{negatif})$</td>
+                <td class="py-2.5 px-4 font-medium">$(a) : (-b) = -(a : b)$</td>
+                <td class="py-2.5 px-4 text-rose-700 font-semibold">$(\text{positif}) : (\text{negatif}) = (\text{negatif})$</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-medium">$(-a) \times (-b) = ab$</td>
+                <td class="py-2.5 px-4 text-emerald-700 font-semibold">$(\text{negatif}) \times (\text{negatif}) = (\text{positif})$</td>
+                <td class="py-2.5 px-4 font-medium">$(-a) : (-b) = a : b$</td>
+                <td class="py-2.5 px-4 text-emerald-700 font-semibold">$(\text{negatif}) : (\text{negatif}) = (\text{positif})$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         BAGIAN 6: CONTOH-CONTOH SOAL & PEMBAHASAN (BERBEDA DARI KUIS)
+    ====================================================================== -->
+    <section id="contoh-soal" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 font-bold text-sm flex items-center justify-center">
+            6
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Contoh Soal &amp; Pembahasan</h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-600">
+          Berikut contoh soal latihan beserta langkah penyelesaiannya sebagai pendalaman materi (seluruh soal di bawah ini berbeda dari soal yang ada pada kuis).
+        </p>
+      </div>
+
+      <!-- Contoh Soal 1 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-7">
+        <div class="inline-block px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">
+          Contoh Soal 1 • Operasi Hitung Campuran
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed mb-4">
+          Tentukan hasil dari $36 - (-12) \times 3 + (-24) : 6$.
+        </p>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm text-slate-700">
+          <div class="font-bold text-slate-900">Pembahasan:</div>
+          <p>Kerjakan perkalian dan pembagian terlebih dahulu sebelum penjumlahan dan pengurangan:</p>
+          <p>$$36 - (-12) \times 3 + (-24) : 6$$</p>
+          <p>$$= 36 - (-36) + (-4)$$</p>
+          <p>$$= 36 + 36 - 4 = 72 - 4 = 68$$</p>
+          <p class="font-semibold text-emerald-800 pt-1">Jadi, hasilnya adalah $68$.</p>
+        </div>
+      </article>
+
+      <!-- Contoh Soal 2 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-7">
+        <div class="inline-block px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">
+          Contoh Soal 2 • Sifat Distributif
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed mb-4">
+          Dengan memanfaatkan sifat distributif perkalian terhadap penjumlahan, hitunglah nilai dari $(-14) \times 27 + (-14) \times 73$.
+        </p>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm text-slate-700">
+          <div class="font-bold text-slate-900">Pembahasan:</div>
+          <p>Faktor yang sama adalah $-14$, maka gunakan $a \times b + a \times c = a \times (b + c)$:</p>
+          <p>$$(-14) \times 27 + (-14) \times 73 = (-14) \times (27 + 73)$$</p>
+          <p>$$= (-14) \times 100 = -1.400$$</p>
+          <p class="font-semibold text-emerald-800 pt-1">Jadi, hasilnya adalah $-1.400$.</p>
+        </div>
+      </article>
+
+      <!-- Contoh Soal 3 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-7">
+        <div class="inline-block px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">
+          Contoh Soal 3 • Perubahan Suhu / Ketinggian
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed mb-4">
+          Seekor penyelam berada pada kedalaman $18\text{ m}$ di bawah permukaan laut (ditulis $-18\text{ m}$). Ia kemudian naik ke atas sejauh $11\text{ m}$, lalu turun lagi sejauh $6\text{ m}$. Pada kedalaman berapakah penyelam itu sekarang?
+        </p>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm text-slate-700">
+          <div class="font-bold text-slate-900">Pembahasan:</div>
+          <p>Gerakan naik berarti ditambah ($+$) dan gerakan turun berarti dikurang ($-$):</p>
+          <p>$$\text{Posisi akhir} = -18 + 11 - 6 = -7 - 6 = -13\text{ m}$$</p>
+          <p class="font-semibold text-emerald-800 pt-1">Jadi, penyelam berada pada kedalaman $13\text{ m}$ di bawah permukaan laut ($-13\text{ m}$).</p>
+        </div>
+      </article>
+
+      <!-- Contoh Soal 4 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-7">
+        <div class="inline-block px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">
+          Contoh Soal 4 • Pembacaan Data Tabel &amp; Selisih
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed mb-4">
+          Tabel berikut menunjukkan catatan ketinggian/kedalaman beberapa titik ukur relatif terhadap permukaan laut ($0\text{ m}$). Berapakah selisih ketinggian antara titik tertinggi dan titik terendah?
+        </p>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 mb-4">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-indigo-50 text-indigo-950">
+              <tr>
+                <th class="py-2.5 px-4 border-b border-indigo-100">Kode Titik</th>
+                <th class="py-2.5 px-4 border-b border-indigo-100">Keterangan Lokasi</th>
+                <th class="py-2.5 px-4 border-b border-indigo-100 text-right">Posisi (m)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-2.5 px-4 font-semibold">T-1</td>
+                <td class="py-2.5 px-4">Bukit Utara</td>
+                <td class="py-2.5 px-4 text-right font-medium">$+42\text{ m}$</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold">T-2</td>
+                <td class="py-2.5 px-4">Palung Selatan</td>
+                <td class="py-2.5 px-4 text-right font-medium">$-29\text{ m}$</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold">T-3</td>
+                <td class="py-2.5 px-4">Dataran Rendah</td>
+                <td class="py-2.5 px-4 text-right font-medium">$+8\text{ m}$</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-semibold">T-4</td>
+                <td class="py-2.5 px-4">Dasar Lembah</td>
+                <td class="py-2.5 px-4 text-right font-medium">$-15\text{ m}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm text-slate-700">
+          <div class="font-bold text-slate-900">Pembahasan:</div>
+          <p>• Titik tertinggi $= +42\text{ m}$ (Bukit Utara, T-1)</p>
+          <p>• Titik terendah $= -29\text{ m}$ (Palung Selatan, T-2)</p>
+          <p>$$\text{Selisih} = 42 - (-29) = 42 + 29 = 71\text{ m}$$</p>
+          <p class="font-semibold text-emerald-800 pt-1">Jadi, selisih ketinggiannya adalah $71\text{ m}$.</p>
+        </div>
+      </article>
+
+      <!-- Contoh Soal 5 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-7">
+        <div class="inline-block px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">
+          Contoh Soal 5 • Operasi Bilangan Buatan &amp; Substitusi
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed mb-4">
+          Untuk sembarang bilangan bulat $x$ dan $y$, didefinisikan operasi $x \diamond y = 2x - 3y + xy$. Tentukan nilai dari $(-2) \diamond 5$.
+        </p>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm text-slate-700">
+          <div class="font-bold text-slate-900">Pembahasan:</div>
+          <p>Substitusikan $x = -2$ dan $y = 5$ ke aturan operasi:</p>
+          <p>$$(-2) \diamond 5 = 2(-2) - 3(5) + (-2)(5)$$</p>
+          <p>$$= -4 - 15 + (-10)$$</p>
+          <p>$$= -19 - 10 = -29$$</p>
+          <p class="font-semibold text-emerald-800 pt-1">Jadi, nilai dari $(-2) \diamond 5$ adalah $-29$.</p>
+        </div>
+      </article>
+
+      <!-- Contoh Soal 6 -->
+      <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-7">
+        <div class="inline-block px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">
+          Contoh Soal 6 • Persamaan Operasi Bilangan Buatan
+        </div>
+        <p class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed mb-4">
+          Untuk setiap bilangan bulat positif $x$ dan $y$, didefinisikan $x \boxplus y = \dfrac{x + y}{xy}$. Nilai $x$ yang memenuhi persamaan $2(x \boxplus 1) = 3(x \boxplus 2)$ adalah...
+        </p>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-sm text-slate-700">
+          <div class="font-bold text-slate-900">Cara Menyelesaikan &amp; Pembahasan:</div>
+          <p><strong>Langkah 1 — Substitusikan nilai $y$ ke definisi operasi:</strong><br/>
+          Gunakan $x \boxplus y = \dfrac{x + y}{xy}$ untuk $(x \boxplus 1)$ dengan $y = 1$ dan $(x \boxplus 2)$ dengan $y = 2$:</p>
+          <p>$$2\left(\frac{x + 1}{x \cdot 1}\right) = 3\left(\frac{x + 2}{x \cdot 2}\right)$$</p>
+          <p>$$2\left(\frac{x + 1}{x}\right) = 3\left(\frac{x + 2}{2x}\right)$$</p>
+
+          <p><strong>Langkah 2 — Sederhanakan setiap ruas:</strong></p>
+          <p>$$\frac{2x + 2}{x} = \frac{3x + 6}{2x}$$</p>
+
+          <p><strong>Langkah 3 — Hilangkan penyebut dengan mengalikan silang:</strong><br/>
+          Karena $x$ bilangan bulat positif ($x > 0$), penyebut tidak nol sehingga boleh dikalikan $2x$ pada kedua ruas:</p>
+          <p>$$2(2x + 2) = 3x + 6$$</p>
+          <p>$$4x + 4 = 3x + 6$$</p>
+
+          <p><strong>Langkah 4 — Kumpulkan suku sejenis dan cari nilai $x$:</strong></p>
+          <p>$$4x - 3x = 6 - 4$$</p>
+          <p>$$x = 2$$</p>
+
+          <p class="font-semibold text-emerald-800 pt-1">Jadi, nilai $x$ yang memenuhi adalah $2$. Kuncinya: ganti bentuk operasi sesuai rumusnya dulu, hilangkan penyebut dengan perkalian silang, lalu selesaikan persamaan linearnya.</p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-slate-500">
+      Panduan Belajar Bilangan Bulat Matematika SMP/MTs • Disusun berurutan dari tujuan, materi, hingga contoh soal.
+    </div>
+  </footer>
+
+</body>
+</html>
